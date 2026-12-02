@@ -1,9 +1,11 @@
 package word;
 
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.ObjectInputStream.GetField;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Scanner;
 
@@ -143,6 +145,28 @@ public class WordController {
 		
 		System.out.println(ok? "삭제 완료" : "없는 단어입니다");
 
+	}
+	
+	public void makeFile() throws IOException {
+		//파일로 출력
+		// StringBuffer 객체 사용 => 추가 기능 append();
+		// String 확장버전
+		// StringBuffer => String 객체로 변환하여 저장
+		
+		// buffer : 임시저장 공간을 마련해준다
+		BufferedWriter bw = new BufferedWriter(new FileWriter("word.txt"));
+		
+		StringBuffer sb = new StringBuffer();
+		sb.append("--단어장-- \n");
+		
+		for(Word w : wordBook) {
+			sb.append(w);
+			sb.append("\n");
+		}
+			
+		bw.write(sb.toString());
+		System.out.println("파일 입력 완료");
+		bw.close();
 	}
 	
 }

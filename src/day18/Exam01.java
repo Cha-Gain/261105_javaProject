@@ -27,33 +27,36 @@ public class Exam01 {
 		 * 이름:흰둥이 나이:8 비용:80
 		 * 
 		 */
-		List<Customer> customers = new ArrayList<>();
+		List<Customer> list = new ArrayList<>();
 		
-		customers.add(new Customer("신형만", 40));
-		customers.add(new Customer("봉미선", 35));
-		customers.add(new Customer("짱구", 5));
-		customers.add(new Customer("짱아", 3));
-		customers.add(new Customer("흰둥이", 8));
+		list.add(new Customer("신형만", 40));
+		list.add(new Customer("봉미선", 35));
+		list.add(new Customer("짱구", 18));
+		list.add(new Customer("짱아", 3));
+		list.add(new Customer("흰둥이", 8));
 		
-		int sum = customers.stream().mapToInt(n -> n.getPrice()).sum();
-		System.out.println("총 여행비용: " + sum);
+		// 1. 비용을 계산 -> 총 여행 비용 => 출력
+		// stream 객체를 Customer -> int형 변환
+		int price = list.stream()
+				.mapToInt(n -> n.getPrice())
+				.sum();
+		System.out.println("총 여행경비 : " + price + "만원");
 		
-		System.out.println("-----고객 리스트----");
-		customers.stream().sorted(new Comparator<Customer>() {
-			@Override
-			public int compare(Customer o1, Customer o2) {
-				// TODO Auto-generated method stub
-				return o1.getName().compareTo(o2.getName());
-			}
+		// 2. 고객 명단 => 이름 순으로 정렬 => 이름, 나이, 금액 출력
+		list.stream().sorted().forEach(System.out::println); // 이미 정렬을 해놓았으므로 출력만 하면 됨
+		
+		// 3. 20살 이상인 성인 명단 출력 => 나이순으로 정렬 => 출력
+		list.stream().filter(n -> n.getAge() >= 20)
+				.sorted(new Comparator<Customer>() {
 
-		}).forEach(n -> System.out.println(n));
+					@Override
+					public int compare(Customer o1, Customer o2) {
+						// TODO Auto-generated method stub
+						return o1.getAge() - o1.getAge();
+					}
 		
+				}).forEach(System.out::println);
 		
-		System.out.println("---20살 이상 리스트---");
-		customers.stream().filter(n -> n.getAge() >= 20)
-				.sorted()
-				.forEach(n -> System.out.println(n));
-
 	}
 
 }
@@ -108,9 +111,6 @@ class Customer implements Comparable<Customer> {
 
 	@Override
 	public int compareTo(Customer o) {
-		// TODO Auto-generated method stub
-		return o.getAge() - this.age;
+		return this.name.compareTo(o.getName());
 	}
-	
-	
 }
